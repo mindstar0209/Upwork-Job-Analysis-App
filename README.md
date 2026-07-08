@@ -74,8 +74,8 @@ Everything runs on your machine against a local SQLite file. **No accounts, no t
 ## ⚡ Quick start
 
 ```bash
-git clone https://github.com/mindstar0209/upworklens.git
-cd upworklens
+git clone https://github.com/mindstar0209/upwork-job-analysis-app.git
+cd upwork-job-analysis-app
 npm install
 npm run db:generate   # generate the SQLite migration (first run only)
 npm run db:migrate    # create ./data/app.db
