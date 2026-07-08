@@ -1,0 +1,272 @@
+@import "tailwindcss";
+
+/* next-themes toggles the `.dark` class on <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------ */
+/*  Design tokens                                                      */
+/* ------------------------------------------------------------------ */
+:root {
+  --radius: 0.85rem;
+
+  --background: #f5f7f7;
+  --foreground: #0d100f;
+  --card: #ffffff;
+  --card-foreground: #0d100f;
+  --popover: #ffffff;
+  --popover-foreground: #0d100f;
+
+  --muted: #eef1f1;
+  --muted-foreground: #62706b;
+  --secondary: #eef1f1;
+  --secondary-foreground: #0d100f;
+  --border: #e3e8e6;
+  --input: #e3e8e6;
+
+  --destructive: #e5484d;
+  --success: #14a800;
+  --warning: #e6900a;
+
+  /* accent — defaults to Upwork green, overridden by [data-accent] */
+  --primary: #14a800;
+  --primary-foreground: #ffffff;
+  --primary-soft: color-mix(in srgb, var(--primary) 12%, transparent);
+  --ring: var(--primary);
+
+  /* categorical chart palette (accessible, distinct hues) */
+  --chart-1: var(--primary);
+  --chart-2: #2f6fed;
+  --chart-3: #e6900a;
+  --chart-4: #9b59b6;
+  --chart-5: #e5484d;
+  --chart-6: #10a9a0;
+  --chart-7: #ec6f2b;
+  --chart-8: #6366f1;
+
+  --sidebar: #ffffff;
+  --shadow-color: 210deg 20% 30%;
+}
+
+.dark {
+  --background: #0a0d0c;
+  --foreground: #e9edeb;
+  --card: #12100f;
+  --card: #111514;
+  --card-foreground: #e9edeb;
+  --popover: #141918;
+  --popover-foreground: #e9edeb;
+
+  --muted: #1a201e;
+  --muted-foreground: #97a29d;
+  --secondary: #1a201e;
+  --secondary-foreground: #e9edeb;
+  --border: #242b28;
+  --input: #262e2b;
+
+  --destructive: #ff6166;
+  --success: #1fbf12;
+  --warning: #f5a623;
+
+  --primary: #1cc900;
+  --primary-foreground: #04120a;
+  --primary-soft: color-mix(in srgb, var(--primary) 16%, transparent);
+  --ring: var(--primary);
+
+  --chart-1: var(--primary);
+  --chart-2: #5b8dff;
+  --chart-3: #f5b13c;
+  --chart-4: #c07fe0;
+  --chart-5: #ff6166;
+  --chart-6: #2fd0c5;
+  --chart-7: #ff8f4d;
+  --chart-8: #8b8dff;
+
+  --sidebar: #0d100f;
+  --shadow-color: 200deg 40% 3%;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Accent presets — swap the whole primary hue live                   */
+/* ------------------------------------------------------------------ */
+[data-accent="green"]  { --primary: #14a800; --primary-foreground: #ffffff; }
+[data-accent="blue"]   { --primary: #2f6fed; --primary-foreground: #ffffff; }
+[data-accent="violet"] { --primary: #7c53e6; --primary-foreground: #ffffff; }
+[data-accent="orange"] { --primary: #ec6f2b; --primary-foreground: #ffffff; }
+[data-accent="rose"]   { --primary: #e5397a; --primary-foreground: #ffffff; }
+[data-accent="teal"]   { --primary: #0ca394; --primary-foreground: #ffffff; }
+
+.dark[data-accent="green"]  { --primary: #1cc900; --primary-foreground: #04120a; }
+.dark[data-accent="blue"]   { --primary: #5b8dff; --primary-foreground: #050b1a; }
+.dark[data-accent="violet"] { --primary: #a98bff; --primary-foreground: #0c0620; }
+.dark[data-accent="orange"] { --primary: #ff8f4d; --primary-foreground: #1a0a03; }
+.dark[data-accent="rose"]   { --primary: #ff6aa5; --primary-foreground: #1c0512; }
+.dark[data-accent="teal"]   { --primary: #2fd0c5; --primary-foreground: #04140f; }
+
+/* ------------------------------------------------------------------ */
+/*  Map tokens to Tailwind utilities                                   */
+/* ------------------------------------------------------------------ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-sidebar: var(--sidebar);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-7: var(--chart-7);
+  --color-chart-8: var(--chart-8);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --shadow-soft: 0 1px 2px hsl(var(--shadow-color) / 0.06),
+    0 4px 12px hsl(var(--shadow-color) / 0.06);
+  --shadow-elevated: 0 2px 4px hsl(var(--shadow-color) / 0.06),
+    0 12px 32px -8px hsl(var(--shadow-color) / 0.14);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                               */
+/* ------------------------------------------------------------------ */
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--primary-soft);
+}
+
+/* Themed, slim scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted-foreground) 35%, transparent) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted-foreground) 30%, transparent);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--muted-foreground) 50%, transparent);
+  background-clip: content-box;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reusable premium effects                                           */
+/* ------------------------------------------------------------------ */
+.glass {
+  background: color-mix(in srgb, var(--card) 72%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+}
+
+.card-surface {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.gradient-text {
+  background: linear-gradient(
+    120deg,
+    var(--primary),
+    color-mix(in srgb, var(--primary) 55%, var(--foreground))
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grid-noise {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--muted-foreground) 22%, transparent) 0.5px,
+    transparent 0.5px
+  );
+  background-size: 22px 22px;
+}
+
+/* Animations */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 var(--primary-soft); }
+  70% { box-shadow: 0 0 0 8px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+.animate-fade-in-up { animation: fade-in-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--muted);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--card) 60%, transparent),
+    transparent
+  );
+  animation: shimmer 1.6s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
